@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Grand by Skycity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="topbar"><img src="/images/logo.jpg" alt="The Grand by Skycity logo"></div>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="logo">The Grand by Skycity</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero full" aria-labelledby="hero-title">
+      <div class="hero-bg" style="background-image:url('/images/hero.jpg')"></div>
+      <div class="container">
+        <h1 id="hero-title">In the heart of the city, is a sanctuary.</h1>
+        <p class="sub">A lavish hideaway of understated luxury and warmth.</p>
+        <div class="logo1">The Grand by Skycity</div>
+      </div>
+    </section>
+    <section class="features">
+      <div class="container">
+        <h2>Why Stay With Us</h2>
+        <div class="feature-grid">
+          <div class="feature slide-up"><div class="icon">🌊</div><h3>Spacious Rooms with Ocean View</h3><p>Minimalist design, maximum comfort, breathtaking views.</p></div>
+          <div class="feature slide-up"><div class="icon">🍽️</div><h3>Fine Dining & Restaurants</h3><p>Curated menus featuring seasonal, local ingredients.</p></div>
+          <div class="feature slide-up"><div class="icon">💆</div><h3>Spa & Wellness Center</h3><p>Relax and rejuvenate with award-winning treatments.</p></div>
+          <div class="feature slide-up"><div class="icon">🎉</div><h3>Conference & Events</h3><p>Elegant spaces for every occasion.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Rooms</h2>
+      <div id="roomsList" class="grid grid-3" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Upcoming Events</h2>
+      <div id="eventsList" class="grid grid-3" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Current Offers</h2>
+      <div id="offersList" class="grid grid-3" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container cols">
+      <div>
+        <h4>Contact</h4>
+        <p>90 Federal Street, Auckland 1010, New Zealand</p>
+        <p>+64 9 363 6000 • grandreservations@skycity.co.nz</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="rooms.html">Rooms</a></p>
+        <p><a href="dining.html">Dining</a></p>
+        <p><a href="offers.html">Offers</a></p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <p><a href="#">Terms</a></p>
+        <p><a href="#">Privacy</a></p>
+      </div>
+    </div>
+    <div class="container"><p>&copy; <span id="year"></span> The Grand by Skycity</p></div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (async function(){
+      try{
+        const res = await fetch('/api/rooms');
+        const rooms = await res.json();
+        const sel = document.getElementById('hb-room');
+        if(sel){ sel.innerHTML = rooms.map(r=>`<option value="${r.id}">${r.name}</option>`).join(''); }
+      }catch{}
+    })();
+    document.getElementById('heroBooking').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+      const url = new URL(location.origin + '/booking.html');
+      url.searchParams.set('checkIn', data.checkIn);
+      url.searchParams.set('checkOut', data.checkOut);
+      url.searchParams.set('guests', data.guests||'2');
+      if(data.roomId) url.searchParams.set('roomId', data.roomId);
+      location.href = url.toString();
+    });
+  </script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+
+

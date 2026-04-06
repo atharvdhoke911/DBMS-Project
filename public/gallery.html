@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery -The Grand by Skycity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="topbar"><img src="/images/logo.jpg" alt="The Grand by Skycity logo"></div>
+    <div class="container nav">
+      <div class="logo">The Grand by Skycity</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Gallery</h1>
+    <div class="grid grid-3" id="galleryGrid">
+      <img class="card" src="/images/exterior.jpg" alt="outside" />
+      <img class="card" src="/images/waiting hall.jpg" alt="waiting hall" />
+      <img class="card" src="/images/standard.jpg" alt="standard" />
+      <img class="card" src="/images/deluxe.jpg" alt="deluxe" />
+      <img class="card" src="/images/pool.jpg" alt="pool" />
+      <img class="card" src="/images/dining.jpg" alt="Dining" />
+    </div>
+    <template id="lightboxTpl">
+      <div class="lightbox-backdrop" role="dialog" aria-modal="true">
+        <img class="lightbox-content" alt="Gallery image" />
+      </div>
+    </template>
+  </main>
+  <footer>
+    <div class="container"><p>&copy; <span id="year"></span>The Grand by Skycity</p></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const grid = document.getElementById('galleryGrid');
+    const tpl = document.getElementById('lightboxTpl');
+    grid?.addEventListener('click', (e)=>{
+      const img = e.target.closest('img'); if(!img) return;
+      const node = tpl.content.firstElementChild.cloneNode(true);
+      node.querySelector('img').src = img.src; node.querySelector('img').alt = img.alt;
+      node.addEventListener('click',()=>node.remove());
+      document.body.appendChild(node);
+    });
+  </script>
+</body>
+</html>
+
+

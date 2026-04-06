@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking - The Grand by Skycity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">The Grand by Skycity</div>
+    <div class="container nav">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a aria-current="page" href="booking.html">Booking</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Book your stay</h1>
+    <form id="bookingForm" aria-describedby="bookingHelp">
+      <p id="bookingHelp" class="sr-only">All fields are required unless marked optional.</p>
+      <div class="grid grid-2">
+        <div class="field">
+          <label for="roomId">Room</label>
+          <select name="roomId" id="roomId" required aria-describedby="roomHelp">
+            <option value="default">select room</option>
+            <option value="single bed">single bed</option>
+            <option value="doubel bed"> double bed</option>
+            <option value="family room">family room</option>
+            <option value="suite"> suite</option>
+          </select>
+          <div id="roomHelp" class="help">Populated from available rooms.</div>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <input type="number" id="guests" name="guests" min="1" max="6" value="2" required />
+        </div>
+        <div class="field">
+          <label for="checkIn">Check-in</label>
+          <input type="date" id="checkIn" name="checkIn" required />
+        </div>
+        <div class="field">
+          <label for="checkOut">Check-out</label>
+          <input type="date" id="checkOut" name="checkOut" required />
+        </div>
+        <div class="field">
+          <label for="customerName">Your name</label>
+          <input type="text" id="customerName" name="customerName" required />
+        </div>
+        <div class="field">
+          <label for="customerEmail">Email</label>
+          <input type="email" id="customerEmail" name="customerEmail" required />
+        </div>
+        <div class="field">
+          <label for="paymentMethod">Payment</label>
+          <select id="paymentMethod" name="paymentMethod">
+            <option value="none">Pay at hotel</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-top:16px;align-items:end">
+        <div>
+          <label>Total</label>
+          <output id="bookingTotal">$0.00</output>
+        </div>
+        <div style="text-align:right"><button class="btn" type="submit">Create Booking</button></div>
+      </div>
+      <p id="bookingConfirm" aria-live="polite" style="margin-top:8px"></p>
+    </form>
+  </main>
+  <footer>
+    <div class="container"><p>&copy; <span id="year"></span> The Grand By Skycity</p></div>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+
+
